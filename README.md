@@ -10,19 +10,19 @@
 
 ## Professional work
 
-Full-stack engineer and co-founder at [Infinite Token](https://github.com/infinitetoken) since 2016. Most of that code is private, so here's the summary:
+Full-stack engineer and co-founder at [Infinite Token](https://github.com/infinitetoken) from 2016 to 2026. Most of that code is private, so here's the summary:
 
 - Core engineer on a 3-6 person team building our commerce platform: 6 apps including POS, inventory, and data sync, plus a central API and databases serving 3 retail locations, 25 staff, and tens of thousands of customers
-- Solo-built and launched [Lumber](https://lumber.infinitetoken.com), an end-to-end encrypted logging service with apps for iOS, Android, Mac, Windows, and Linux, SDKs for several languages, and an MCP CLI for AI agents
-- Solo-built and launched [SlingScan](https://slingscan.infinitetoken.com), which turns an iOS or Android device into a wireless barcode scanner for Mac, Windows, and Linux over local Wi-Fi with no server, built with Expo and Electron
 - Built RESTful APIs and auth in Node.js/Express, plus business apps in React, React Native, and Electron
-- Integrated Shopify, eBay, Google, AWS, and POS hardware and software into one system
-- Implemented Stripe payments for online and in-store sales, including Stripe Terminal card readers
+- Solo-built and launched [Lumber](https://lumber.infinitetoken.com), an end-to-end encrypted logging service with apps for iOS, Android, Mac, Windows, and Linux, SDKs for several languages, and an MCP CLI for AI agents
 - Wrote native Swift modules connecting Bluetooth and Zebra label printers to React Native apps
 - Planned and ran schema and data migrations on live production databases with no downtime or data loss
+- Integrated Shopify, eBay, Google, AWS, and POS hardware and software into one system
+- Led the migration to TypeScript and introduced Jest unit testing and org-wide linting standards
+- Implemented Stripe payments for online and in-store sales, including Stripe Terminal card readers
+- Solo-built and launched [SlingScan](https://slingscan.infinitetoken.com), which turns an iOS or Android device into a wireless barcode scanner for Mac, Windows, and Linux over local Wi-Fi with no server, built with Expo and Electron
 - Added camera-based barcode scanning for product lookup across internal tools
 - Automated product-data collection with web scraping, saving hundreds of hours of manual entry
-- Led the migration to TypeScript and introduced Jest unit testing and org-wide linting standards
 
 Before that, Operations Manager at Gameroom (2013-2016), a ~30-person buy-sell-trade retailer, where I built VBA automation that cut payroll processing from 4 hours to 20 minutes and eBay inventory tooling that saved ~20 hours a week and cut listing time ~75%.
 
@@ -38,12 +38,13 @@ Most of this code is private, but I'm happy to walk through the architecture.
 - **CashierFu-Utility:** CashierFu's React Native / Expo companion app: shop staff turn products into trackable units, move and audit stock across containers, photograph units for the storefront, and print labels on Zebra Bluetooth printers through native modules. The same codebase also builds against MediaEncyclopedia's API, each backend from its own EAS profile
 
 ### `@tastic`: React Native game engine + games
-Modular game-engine packages (game loop, physics, input, HUD, sprites, grid, cards, profiles, achievements, split-screen pass-and-play, and the app shell around them) that power my Expo games. HexFleet, DuelTastic, PuckTastic (BoxHockey until 2.0) and Swirlio are the first on the App Store, with more games and Google Play on the way. Play the web versions at [games.infinitetoken.com](https://games.infinitetoken.com).
-- [HexFleet](https://games.infinitetoken.com/hexfleet/) ([play](https://games.infinitetoken.com/hexfleet/), [App Store](https://apps.apple.com/app/id6836124551)): turn-based starship battles on a hex grid, drawn in Skia, where every commander plans in secret and the whole turn plays out at once, against CPUs, by pass and play, or with friends online through an Express and Socket.IO game server. Its rules are `@tastic/hexfleet-engine`, so the app and the game server run exactly the same game
-- [Hangman](https://github.com/jayrdeaton/Hangman) ([play](https://games.infinitetoken.com/hangman/))
-- [CardTastic](https://github.com/jayrdeaton/CardTastic) ([play](https://games.infinitetoken.com/cardtastic/)): ad-free collection of 20 card games (11 solitaire, 9 for two to four players with CPU opponents) for iOS, Android, and web on a shared TypeScript card engine. Its solitaire rules are `@tastic/cardtastic-engine`, shared with the game server, which replays each daily leaderboard run to check it
-- [DuelTastic](https://github.com/jayrdeaton/DuelTastic) ([play](https://games.infinitetoken.com/dueltastic/), [App Store](https://apps.apple.com/app/id6834025841)): four duel games in one app (Trap, Turf, Tag and Snake) on the shared game shell, head to head on one phone or against flood-fill and distance-field CPUs
-- [PuckTastic](https://github.com/jayrdeaton/PuckTastic) ([play](https://games.infinitetoken.com/pucktastic/), [App Store](https://apps.apple.com/app/id6824717751)): four tabletop puck games in one app (Box Hockey, Air Hockey, Paddles and Breaker) on one physics engine, with sub-stepped puck physics and CPUs that predict the puck or pick shots by simulating them
+Modular game-engine packages (game loop, physics, input, HUD, sprites, grid, cards, profiles, achievements, split-screen pass-and-play, and the app shell around them) that power my Expo games. HexFleet, CardTastic, DuelTastic, PuckTastic (BoxHockey until 2.0), How Big? and Swirlio are on the App Store, the first four on Google Play too, with AlphaTastic on the way. Play the web versions at [games.infinitetoken.com](https://games.infinitetoken.com).
+- [HexFleet](https://games.infinitetoken.com/hexfleet/) ([play](https://games.infinitetoken.com/hexfleet/), [App Store](https://apps.apple.com/app/id6836124551), [Google Play](https://play.google.com/store/apps/details?id=com.jayrdeaton.HexFleet)): turn-based starship battles on a hex grid, drawn in Skia, where every commander plans in secret and the whole turn plays out at once, against CPUs, by pass and play, or with friends online through an Express and Socket.IO game server. Its rules are `@tastic/hexfleet-engine`, so the app and the game server run exactly the same game
+- [AlphaTastic](https://github.com/jayrdeaton/AlphaTastic) ([play](https://games.infinitetoken.com/alphatastic/)): four word games in one app (Hangman, Word Search, Jumble and Cryptogram) on the shared game shell, with 19k+ puzzles across 50+ packs and hand-drawn art in react-native-svg
+- [CardTastic](https://github.com/jayrdeaton/CardTastic) ([play](https://games.infinitetoken.com/cardtastic/), [App Store](https://apps.apple.com/app/id6824391634), [Google Play](https://play.google.com/store/apps/details?id=com.infinitetoken.cardtastic)): ad-free collection of 20 card games (11 solitaire, 9 for two to four players with CPU opponents) for iOS, Android, and web on a shared TypeScript card engine. Its solitaire rules are `@tastic/cardtastic-engine`, shared with the game server, which replays each daily leaderboard run to check it
+- [DuelTastic](https://github.com/jayrdeaton/DuelTastic) ([play](https://games.infinitetoken.com/dueltastic/), [App Store](https://apps.apple.com/app/id6834025841), [Google Play](https://play.google.com/store/apps/details?id=com.infinitetoken.dueltastic)): four duel games in one app (Trap, Turf, Tag and Snake) on the shared game shell, head to head on one phone or against flood-fill and distance-field CPUs
+- [PuckTastic](https://github.com/jayrdeaton/PuckTastic) ([play](https://games.infinitetoken.com/pucktastic/), [App Store](https://apps.apple.com/app/id6824717751), [Google Play](https://play.google.com/store/apps/details?id=com.infinitetoken.boxhockey)): four tabletop puck games in one app (Box Hockey, Air Hockey, Paddles and Breaker) on one physics engine, with sub-stepped puck physics and CPUs that predict the puck or pick shots by simulating them
+- [How Big?](https://howbig.infinitetoken.com) ([play](https://howbig.infinitetoken.com), [App Store](https://apps.apple.com/app/id6842981156)): any country, state, city, lake, sea or national park laid over another at its true size on a real MapLibre map, on iOS, Android, and web. The moved place is turned across the sphere rather than shifted, so its area stays exact and it grows toward the poles like the map, with gestures and rulers on the UI thread
 - [Swirlio](https://github.com/jayrdeaton/Swirlio) ([play](https://swirlio.infinitetoken.com), [App Store](https://apps.apple.com/app/id6824430243)): kaleidoscope toy drawn in Skia with up to 12 mirrored copies, 150 colliding beads simulated on the UI thread, and a mic-driven audio-reactive mode
 
 ### Live web tools
@@ -91,6 +92,7 @@ Modular game-engine packages (game loop, physics, input, HUD, sprites, grid, car
 | [`@tastic/grid`](https://github.com/jayrdeaton/React-Native-Game-Grid) | Grid math for tile games: bounds, cell/pixel conversion, adjacency, BFS reachability |
 | [`@tastic/hud`](https://github.com/jayrdeaton/React-Native-Hud) | Non-modal UI kit for local multiplayer: popovers, pickers, gauges, and dialogs per player zone |
 | [`@tastic/input`](https://github.com/jayrdeaton/React-Native-Game-Input) | Worklet-safe input: swipe and keyboard direction, drag aiming, flick velocity |
+| [`@tastic/map`](https://github.com/jayrdeaton/React-Native-Game-Map) | True-size MapLibre maps for React Native and web: GeoJSON driven from the UI thread, OpenFreeMap styles |
 | [`@tastic/physics`](https://github.com/jayrdeaton/React-Native-Game-Physics) | 2D arcade physics: circle and rect collisions, bounces, friction, gravity wells, springs |
 | [`@tastic/profile`](https://github.com/jayrdeaton/React-Native-Game-Profile) | Per-seat player profiles with picker and roster screens |
 | [`@tastic/shell`](https://github.com/jayrdeaton/React-Native-Game-Shell) | The app around a pack of games: Home, loadouts, stats, profiles, settings, and one persisted Redux store, driven by a single pack definition |
@@ -114,10 +116,10 @@ Modular game-engine packages (game loop, physics, input, HUD, sprites, grid, car
 ## Stack
 
 - **Languages:** TypeScript, JavaScript, Swift, Python, SQL, HTML/CSS, VBA
-- **Frameworks:** React, Next.js, React Native, Expo, Node.js/Express, Electron, Vue/Nuxt
+- **Frameworks:** Node.js/Express, React, Next.js, React Native, Expo, Electron, Vue/Nuxt
 - **Platforms:** iOS, Android, macOS, Windows, Linux, Expo EAS, Xcode
-- **Cloud & Data:** AWS (Lambda, S3, Elastic Beanstalk, ECR), Supabase, Firebase, PostgreSQL, MongoDB, Redis, SQLite, Docker, GitHub Actions, Vercel, Heroku
-- **Tools & Integrations:** Git, Jest, REST, GraphQL, WebSocket, Bluetooth, Shopify, eBay, Google APIs (Gmail, Gemini, Merchant Center, Ads), Stripe, POS hardware
+- **Cloud & Data:** PostgreSQL, MongoDB, Redis, SQLite, Supabase, AWS (Lambda, S3, Elastic Beanstalk, ECR), Firebase, Docker, GitHub Actions, Vercel, Heroku
+- **Tools & Integrations:** Claude Code, GitHub Copilot, Git, Jest, REST, GraphQL, WebSocket, Bluetooth, Shopify, eBay, Google APIs (Gmail, Gemini, Merchant Center, Ads), Stripe, POS hardware
 
 ---
 
